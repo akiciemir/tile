@@ -1,0 +1,36 @@
+[package]
+name = "tile"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Keyboard-driven tiling window manager for Windows with Hyprland-style auto tiling and manual zones."
+license = "GPL-3.0-only"
+repository = "https://github.com/akiciemir/tile"
+
+[dependencies]
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+tray-icon = "0.27.0"
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_Globalization",
+    "Win32_Graphics_Dwm",
+    "Win32_Graphics_Gdi",
+    "Win32_Security",
+    "Win32_System_LibraryLoader",
+    "Win32_System_SystemInformation",
+    "Win32_System_Threading",
+    "Win32_UI_Accessibility",
+    "Win32_UI_HiDpi",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[build-dependencies]
+embed-resource = "3.0.12"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
