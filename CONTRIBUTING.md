@@ -32,7 +32,7 @@ By contributing, you agree that your contribution is licensed under GPL-3.0.
    ```
 
 4. Gerçek masaüstü oturumu olmadan test edilebilen her yeni davranış için test ekleyin.
-5. `README.md` (İngilizce) ve `README.tr.md` (Türkçe) senkron kalsın.
+5. `README.md` içindeki İngilizce ve Türkçe bölümler, config anlatımı dahil, senkron kalsın.
 6. Commit mesajlarında [Conventional Commits](https://www.conventionalcommits.org/) kullanın, örneğin `fix: keep a parked file when the drag is cancelled`.
 7. Neyin neden değiştiğini anlatan bir pull request açın.
 
