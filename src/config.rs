@@ -482,7 +482,11 @@ mod tests {
         fn paths(prefix: &str, v: &serde_json::Value, out: &mut Vec<String>) {
             if let serde_json::Value::Object(m) = v {
                 for (k, child) in m {
-                    let p = if prefix.is_empty() { k.clone() } else { format!("{prefix}.{k}") };
+                    let p = if prefix.is_empty() {
+                        k.clone()
+                    } else {
+                        format!("{prefix}.{k}")
+                    };
                     out.push(p.clone());
                     if p != "keys" {
                         paths(&p, child, out);
@@ -490,12 +494,16 @@ mod tests {
                 }
             }
         }
-        let readme = include_str!("../README.md");
         let v: serde_json::Value = serde_json::from_str(&default_json()).unwrap();
         let mut all = Vec::new();
         paths("", &v, &mut all);
-        for p in &all {
-            assert!(readme.contains(&format!("`{p}`")), "README misses `{p}`");
+        for (name, readme) in [
+            ("README.md", include_str!("../README.md")),
+            ("README.tr.md", include_str!("../README.tr.md")),
+        ] {
+            for p in &all {
+                assert!(readme.contains(&format!("`{p}`")), "{name} misses `{p}`");
+            }
         }
     }
 }

@@ -1,11 +1,54 @@
-<p align="center"><img src="assets/logo.svg" width="96" alt="Tile"></p>
-<h1 align="center">Tile</h1>
-<p align="center">Keyboard-driven tiling window manager for Windows. Hyprland-style auto tiling or manual zones, switched in one config file.</p>
-<p align="center">English | <a href="#türkçe">Türkçe</a></p>
+<a id="readme-top"></a>
 
----
+[![Contributors][contributors-shield]][contributors-url]
+[![Forks][forks-shield]][forks-url]
+[![Stargazers][stars-shield]][stars-url]
+[![Issues][issues-shield]][issues-url]
+[![License][license-shield]][license-url]
 
-## Features
+<br />
+<div align="center">
+  <a href="https://github.com/akiciemir/tile">
+    <img src="assets/logo.svg" alt="Logo" width="80" height="80">
+  </a>
+
+  <h3 align="center">Tile</h3>
+
+  <p align="center">
+    Keyboard-driven tiling window manager for Windows. Hyprland-style auto tiling or manual zones, switched in one config file.
+    <br />
+    <a href="#usage"><strong>Explore the docs »</strong></a>
+    <br />
+    <br />
+    <a href="https://github.com/akiciemir/tile/releases/latest">Download</a>
+    &middot;
+    <a href="https://github.com/akiciemir/tile/issues/new?labels=bug">Report Bug</a>
+    &middot;
+    <a href="https://github.com/akiciemir/tile/issues/new?labels=enhancement">Request Feature</a>
+    <br />
+    English | <a href="README.tr.md">Türkçe</a>
+  </p>
+</div>
+
+<details>
+  <summary>Table of Contents</summary>
+  <ol>
+    <li><a href="#about-the-project">About The Project</a><ul><li><a href="#built-with">Built With</a></li></ul></li>
+    <li><a href="#getting-started">Getting Started</a><ul><li><a href="#prerequisites">Prerequisites</a></li><li><a href="#installation">Installation</a></li></ul></li>
+    <li><a href="#usage">Usage</a></li>
+    <li><a href="#roadmap">Roadmap</a></li>
+    <li><a href="#contributing">Contributing</a></li>
+    <li><a href="#license">License</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#acknowledgments">Acknowledgments</a></li>
+  </ol>
+</details>
+
+<a id="about-the-project"></a>
+
+## About The Project
+
+### Features
 
 - **Two modes.** `auto` tiles every new window by itself (dwindle or master-stack layout). `manual` leaves windows alone until you send one to a zone with a shortcut.
 - **Keyboard first.** Move focus, swap, resize, float, fullscreen and send windows across monitors without touching the mouse.
@@ -16,12 +59,31 @@
 - Built for multiple monitors, mixed DPI and taskbar moves (see [Known limits](#known-limits)). Tray icon with pause, retile and quick access to the config.
 - Part of the `aea-win11-tools` family.
 
-## Requirements
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+<a id="built-with"></a>
+
+### Built With
+
+* [![Rust][Rust-badge]][Rust-url]
+* [![Win32][Win32-badge]][Win32-url]
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+<a id="getting-started"></a>
+
+## Getting Started
+
+<a id="prerequisites"></a>
+
+### Prerequisites
 
 - Windows 10 or 11, x64. Border colors and corner styles need Windows 11.
 - Building from source needs Rust 1.88 or newer.
 
-## Install
+<a id="installation"></a>
+
+### Installation
 
 ```powershell
 irm https://raw.githubusercontent.com/akiciemir/tile/main/install.ps1 | iex
@@ -29,7 +91,28 @@ irm https://raw.githubusercontent.com/akiciemir/tile/main/install.ps1 | iex
 
 This puts `tile.exe` in `%LOCALAPPDATA%\tile`, starts it with Windows and adds a Start menu shortcut. From a clone, `.\install.ps1 -FromSource` builds and installs the local code.
 
-## Default keys
+#### Uninstall
+
+```powershell
+irm https://raw.githubusercontent.com/akiciemir/tile/main/uninstall.ps1 | iex
+```
+
+Removes the program, the autostart entry, the shortcut and `%USERPROFILE%\.config\aea\.tile`. Run `.\uninstall.ps1 -KeepData` to keep your config.
+
+#### Build and test
+
+```powershell
+cargo build --release
+cargo test
+```
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+<a id="usage"></a>
+
+## Usage
+
+### Default keys
 
 | Keys | Action |
 |---|---|
@@ -45,7 +128,7 @@ This puts `tile.exe` in `%LOCALAPPDATA%\tile`, starts it with Windows and adds a
 
 Tile takes over the Windows Snap keys (`Win` + arrows, `Win+Shift+Left/Right`). It leaves `Win+Ctrl+Left/Right` (virtual desktops), `Win+1..9` (taskbar), `Win+Shift+Space` (keyboard layout), the Game Bar keys and the shortcuts of the other aea tools alone.
 
-## Modes
+### Modes
 
 **auto.** A new window joins the layout of the monitor it opened on.
 
@@ -58,13 +141,13 @@ Dialogs, fixed-size windows and always-on-top windows float. Maximized windows a
 
 Switching from `auto` to `manual` leaves windows where they are. Switching back tiles every window except the ones you floated.
 
-## Customization
+### Customization
 
 **Everything is configurable in `config.json`.** The file lives at `%USERPROFILE%\.config\aea\.tile\config.json`. Tile writes it with every key and its default on first start. Save the file and the change applies within a second, no restart needed. Tray menu → *Open config* opens it.
 
 A missing key takes its default. An unknown key or a wrong value is an error: Tile keeps the previous config and shows the line and column of the problem.
 
-### General
+#### General
 
 | Key | Default | Meaning |
 |---|---|---|
@@ -74,7 +157,7 @@ A missing key takes its default. An unknown key or a wrong value is an error: Ti
 | `gaps.inner` | `8` | Between two windows (0–200) |
 | `gaps.outer` | `8` | Between windows and the screen edge (0–200) |
 
-### auto mode
+#### auto mode
 
 | Key | Default | Meaning |
 |---|---|---|
@@ -86,7 +169,7 @@ A missing key takes its default. An unknown key or a wrong value is an error: Ti
 | `auto.resize_step` | `0.05` | How much one resize press moves a split (0.01–0.5) |
 | `auto.drag_to_swap` | `true` | Dragging a tiled window onto another swaps them; when false it snaps back |
 
-### manual mode
+#### manual mode
 
 | Key | Default | Meaning |
 |---|---|---|
@@ -118,7 +201,7 @@ Monitor numbers: the primary monitor is 1, the others follow left to right, then
 }
 ```
 
-### Look
+#### Look
 
 | Key | Default | Meaning |
 |---|---|---|
@@ -136,7 +219,7 @@ Monitor numbers: the primary monitor is 1, the others follow left to right, then
 
 Colors are `"#RRGGBB"`, `"default"` (the Windows color) or `"none"` (no border).
 
-### Rules
+#### Rules
 
 `rules` is a list. Each rule matches on `exe`, `class` and `title` (at least one; all given fields must match) and the first match wins. `exe` and `class` match exactly, `title` matches any part of the title, all case-insensitive.
 
@@ -153,7 +236,7 @@ Colors are `"#RRGGBB"`, `"default"` (the Windows color) or `"none"` (no border).
 ]
 ```
 
-### Keys
+#### Keys
 
 `keys` maps a shortcut to an action. A shortcut is modifiers (`win`, `ctrl`, `alt`, `shift`) plus one key (`a`–`z`, `0`–`9`, `f1`–`f24`, `left`, `right`, `up`, `down`, `space`, `enter`, `escape`, `tab`, `backspace`), joined with `+`.
 
@@ -169,11 +252,11 @@ When `keys` is present it replaces the whole default set. The generated file alr
 }
 ```
 
-## Tray and command line
+### Tray and command line
 
 The tray menu shows the mode and offers *Pause*, *Retile*, *Open config*, *Open log folder* and *Quit*. Starting `tile.exe` again while it runs reloads the config. `tile.exe --quit` stops the running copy cleanly.
 
-## Data
+### Data
 
 | Path | Content |
 |---|---|
@@ -183,7 +266,7 @@ The tray menu shows the mode and offers *Pause*, *Retile*, *Open config*, *Open 
 
 Pausing or quitting puts every border color, corner and opacity change back.
 
-## Known limits
+### Known limits
 
 - This is a first release. So far it has been tested on a single monitor only. Multiple monitors, mixed DPI and windows running as administrator are handled in code but not yet tested on real hardware. Please open an issue if something goes wrong.
 - Tile takes over the Windows Snap keys while it runs (see [Default keys](#default-keys)). Pause or quit Tile to get them back.
@@ -197,210 +280,80 @@ Pausing or quitting puts every border color, corner and opacity change back.
 - No window animations: moving other programs' windows step by step flickers.
 - If Tile is killed (Task Manager), border and opacity changes stay until Tile starts and quits again.
 
-## Uninstall
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-```powershell
-irm https://raw.githubusercontent.com/akiciemir/tile/main/uninstall.ps1 | iex
-```
+<a id="roadmap"></a>
 
-Removes the program, the autostart entry, the shortcut and `%USERPROFILE%\.config\aea\.tile`. Run `.\uninstall.ps1 -KeepData` to keep your config.
+## Roadmap
 
-## Build and test
+- [x] Auto mode (dwindle, master) and manual zones with profiles
+- [x] Window rules, borders, corners and transparency
+- [x] Live reload of config.json
+- [ ] Test with several monitors and mixed DPI
 
-```powershell
-cargo build --release
-cargo test
-```
+See the [open issues](https://github.com/akiciemir/tile/issues) for a full list of proposed features (and known issues).
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+<a id="contributing"></a>
+
+## Contributing
+
+Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first, then:
+
+1. Fork the Project
+2. Create your Feature Branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your Changes (`git commit -m 'feat: add AmazingFeature'`)
+4. Push to the Branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
+
+### Top contributors:
+
+<a href="https://github.com/akiciemir/tile/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=akiciemir/tile" alt="contrib.rocks image" />
+</a>
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+<a id="license"></a>
 
 ## License
 
-GPL-3.0-only. See [LICENSE.md](LICENSE.md).
+Distributed under the GPL-3.0 License. See [`LICENSE.md`](LICENSE.md) for more information.
 
----
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-<a id="türkçe"></a>
+<a id="contact"></a>
 
-## Türkçe
+## Contact
 
-Windows için klavyeyle yönetilen döşemeli pencere yöneticisi. Hyprland tarzı otomatik döşeme ya da elle bölgeler, tek bir config dosyasından seçilir.
+Emir Akıcı - [akici.is-a.dev](https://akici.is-a.dev) - [@akiciemir](https://github.com/akiciemir)
 
-### Özellikler
+Project Link: [https://github.com/akiciemir/tile](https://github.com/akiciemir/tile)
 
-- **İki mod.** `auto` her yeni pencereyi kendiliğinden döşer (dwindle ya da master-stack). `manual` pencerelere, siz kısayolla bir bölgeye gönderene kadar dokunmaz.
-- **Önce klavye.** Fareye dokunmadan odak değiştirme, takas, boyutlandırma, yüzdürme, tam ekran ve monitörler arası taşıma.
-- **Bölgeler ve profiller.** Her monitör için kendi bölgelerinizi tanımlar, profillerde toplar, uygulamaları bölgelere atarsınız.
-- **Pencere kuralları.** Pencereleri exe, sınıf ya da başlığa göre yüzdürür, yok sayar, zorla döşer ya da bir monitöre gönderir.
-- **Görünüm.** Etkin, etkin olmayan ve yüzen pencere için kenarlık rengi, yuvarlak ya da köşeli kenarlar, saydamlık.
-- **Her şey `config.json` ile özelleştirilebilir**, değişiklikler dosyayı kaydettiğiniz an uygulanır.
-- Birden fazla monitör, farklı DPI'lar ve görev çubuğunun yer değiştirmesi için yapıldı (bkz. [Bilinen sınırlar](#bilinen-sınırlar)). Duraklatma, yeniden döşeme ve config'e hızlı erişim sunan tepsi ikonu.
-- `aea-win11-tools` ailesinin parçası.
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-### Gereksinimler
+<a id="acknowledgments"></a>
 
-- Windows 10 ya da 11, x64. Kenarlık rengi ve köşe stili Windows 11 ister.
-- Kaynaktan derlemek için Rust 1.88 ya da üstü.
+## Acknowledgments
 
-### Kurulum
+* [Hyprland](https://hyprland.org/) for the auto tiling idea
+* [Best-README-Template](https://github.com/othneildrew/Best-README-Template)
+* [Img Shields](https://shields.io)
 
-```powershell
-irm https://raw.githubusercontent.com/akiciemir/tile/main/install.ps1 | iex
-```
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-`tile.exe` dosyasını `%LOCALAPPDATA%\tile` altına koyar, Windows ile başlatır ve Başlat menüsüne kısayol ekler. Klonlanmış repoda `.\install.ps1 -FromSource` yerel kodu derleyip kurar.
-
-### Varsayılan kısayollar
-
-| Tuşlar | Eylem |
-|---|---|
-| `Win` + ok | O yöndeki pencereye odaklan |
-| `Win+Shift` + ok | Pencereyi taşı: komşuyla takas et ya da sonraki monitöre geç |
-| `Win+Alt` + ok | Boyutlandır: sağ ve aşağı büyütür, sol ve yukarı küçültür |
-| `Win+Alt+Space` | Odaktaki pencereyi yüzdür ya da döşe |
-| `Win+Shift+F` | Tam ekranı aç/kapat |
-| `Win+Alt+1` … `Win+Alt+9` | manual mod: pencereyi 1–9. bölgeye gönder |
-| `Win+Alt+P` | manual mod: sonraki profil |
-| `Win+Alt+T` | Her şeyi yeniden döşe |
-| `Win+Alt+Esc` | Tile'ı duraklat / devam ettir |
-
-Tile, Windows Snap kısayollarını (`Win` + oklar, `Win+Shift+Sol/Sağ`) devralır. `Win+Ctrl+Sol/Sağ` (sanal masaüstü), `Win+1..9` (görev çubuğu), `Win+Shift+Space` (klavye dili), Game Bar kısayolları ve diğer aea araçlarının kısayollarına dokunmaz.
-
-### Modlar
-
-**auto.** Yeni pencere, açıldığı monitörün düzenine girer.
-
-- `dwindle` odaktaki pencereyi ikiye böler: genişse yan yana, yüksekse üst üste.
-- `master` bir ya da daha fazla ana pencereyi solda tutar, diğerlerini sağda üst üste dizer.
-
-Diyaloglar, boyutu sabit pencereler ve her zaman üstte duranlar yüzer. Büyütülmüş pencereye, normal boyuta dönene kadar dokunulmaz. Döşenmiş bir pencereyi fareyle başka bir pencerenin üstüne sürüklemek ikisinin yerini değiştirir.
-
-**manual.** Pencereler istedikleri yerde açılır. `zone N` odaktaki pencereyi kendi monitöründeki N. bölgeye koyar, `move` komşu bölgeye atlar (monitörler arasında da). Bir bölgede birden fazla pencere olabilir. Fareyle sürüklenen pencere bölgesinden çıkar.
-
-`auto`'dan `manual`'e geçince pencereler yerinde kalır. Geri dönünce yüzdürdükleriniz dışındaki tüm pencereler döşenir.
-
-### Özelleştirme
-
-**Her şey `config.json` ile özelleştirilebilir.** Dosya `%USERPROFILE%\.config\aea\.tile\config.json` yolundadır. Tile ilk açılışta tüm anahtarları varsayılan değerleriyle yazar. Dosyayı kaydedin, değişiklik bir saniye içinde uygulanır, yeniden başlatmak gerekmez. Tepsi menüsü → *Config'i aç* dosyayı açar.
-
-Eksik anahtar varsayılan değeri alır. Bilinmeyen anahtar ya da yanlış değer hatadır: Tile önceki config'le devam eder ve sorunun satırını ve sütununu gösterir.
-
-#### Genel
-
-| Anahtar | Varsayılan | Anlamı |
-|---|---|---|
-| `mode` | `"auto"` | `"auto"` ya da `"manual"` |
-| `language` | `"auto"` | Tepsi menüsünün dili: `"auto"` (Windows'u izler), `"en"`, `"tr"` |
-| `gaps` | | Pencerelerin çevresindeki boşluk, piksel |
-| `gaps.inner` | `8` | İki pencere arası (0–200) |
-| `gaps.outer` | `8` | Pencerelerle ekran kenarı arası (0–200) |
-
-#### auto modu
-
-| Anahtar | Varsayılan | Anlamı |
-|---|---|---|
-| `auto` | | auto modu ayarları |
-| `auto.layout` | `"dwindle"` | `"dwindle"` ya da `"master"` |
-| `auto.split_ratio` | `0.5` | Pencere bölünürken ilk parçanın payı (0.1–0.9) |
-| `auto.master_ratio` | `0.55` | Ana alanın genişlik payı (0.1–0.9) |
-| `auto.master_count` | `1` | Ana alandaki pencere sayısı |
-| `auto.resize_step` | `0.05` | Bir boyutlandırma basışının bölmeyi kaydırdığı miktar (0.01–0.5) |
-| `auto.drag_to_swap` | `true` | Döşenmiş pencereyi başka birinin üstüne sürüklemek takas eder; false ise yerine geri oturur |
-
-#### manual modu
-
-| Anahtar | Varsayılan | Anlamı |
-|---|---|---|
-| `manual` | | manual modu ayarları |
-| `manual.profile` | `"default"` | Etkin profilin adı |
-| `manual.resize_step_px` | `50` | Bir boyutlandırma basışının eklediği ya da çıkardığı piksel (yüzen pencerelerde de) |
-| `manual.layouts` | `[]` | Hazır düzenlere eklenen kendi bölge düzenleriniz |
-| `manual.profiles` | tek bir `"default"` profili | Profiller: her monitör için bir bölge düzeni ve uygulama atamaları |
-
-Bölge düzeninin bir `name` alanı ve `zones` listesi vardır. Her bölge, monitörün çalışma alanının yüzdesi olarak `[x, y, genişlik, yükseklik]` biçimindedir. Hazır düzenler: `halves`, `thirds`, `two-thirds-left`, `grid-2x2`. Hazır bir düzenle aynı adı taşıyan kendi düzeniniz onun yerine geçer.
-
-Profilde `name`, `monitors` (monitör numarası → düzen adı; listede olmayan monitör `halves` kullanır) ve `apps` (`exe`, `monitor`, `zone`) bulunur. Atanan uygulamalar açıldıklarında, profil etkinleşince ve yeniden döşemede bölgelerine konur. Tile uygulama başlatmaz.
-
-Monitör numaraları: birincil monitör 1, diğerleri soldan sağa, sonra yukarıdan aşağıya.
-
-Örnek için İngilizce bölümdeki `manual` örneğine bakın.
-
-#### Görünüm
-
-| Anahtar | Varsayılan | Anlamı |
-|---|---|---|
-| `border` | | Kenarlık renkleri ve köşeler |
-| `border.enabled` | `true` | false ise kenarlıklar Windows'un renginde kalır |
-| `border.active_color` | `"#89b4fa"` | Odaktaki pencerenin kenarlığı |
-| `border.inactive_color` | `"default"` | Diğer yönetilen pencerelerin kenarlığı |
-| `border.floating_color` | `"default"` | Yüzen pencerelerin kenarlığı |
-| `border.corners` | `"default"` | `"default"`, `"round"`, `"small"` ya da `"square"` |
-| `opacity` | | Pencere saydamlığı |
-| `opacity.active` | `1.0` | Odaktaki pencere (0.1–1.0, 1.0 tamamen opak) |
-| `opacity.inactive` | `1.0` | Diğer yönetilen pencereler |
-| `opacity.floating` | `1.0` | Yüzen pencereler |
-| `opacity.exclude` | `[]` | Hep opak kalacak exe adları; oyunlar, video oynatıcılar gibi |
-
-Renkler `"#RRGGBB"`, `"default"` (Windows'un rengi) ya da `"none"` (kenarlık yok) olabilir.
-
-#### Kurallar
-
-`rules` bir listedir. Her kural `exe`, `class` ve `title` alanlarına göre eşleşir (en az biri gerekli; verilen tüm alanlar tutmalı) ve ilk eşleşen kural geçerli olur. `exe` ve `class` tam eşleşir, `title` başlığın herhangi bir parçasıyla eşleşir; hepsi büyük-küçük harf duyarsızdır.
-
-| Alan | Anlamı |
-|---|---|
-| `action` | `"float"`, `"ignore"` (Tile pencereye hiç dokunmaz) ya da `"tile"` (normalde yüzecek pencereyi de döşer). Yazılmazsa Tile pencerenin şekline göre karar verir |
-| `monitor` | Pencerenin açılınca gideceği monitör numarası |
-
-#### Kısayollar
-
-`keys` bir kısayolu bir eyleme bağlar. Kısayol, değiştirici tuşlar (`win`, `ctrl`, `alt`, `shift`) ve bir tuştan (`a`–`z`, `0`–`9`, `f1`–`f24`, `left`, `right`, `up`, `down`, `space`, `enter`, `escape`, `tab`, `backspace`) oluşur, `+` ile birleştirilir.
-
-Eylemler: `focus <yön>`, `move <yön>`, `resize <yön>` (yön: `left`, `right`, `up`, `down`), `toggle float`, `fullscreen`, `zone <1-9>`, `profile next`, `retile`, `pause`, `reload`; bir kısayolu kapatmak için `none`.
-
-`keys` yazıldığında varsayılan kısayolların tamamının yerine geçer. Oluşturulan dosya tüm varsayılanları zaten listeler; o listeyi düzenleyin.
-
-### Tepsi ve komut satırı
-
-Tepsi menüsü modu gösterir; *Duraklat*, *Yeniden döşe*, *Config'i aç*, *Log klasörünü aç* ve *Çıkış* sunar. Tile açıkken `tile.exe`'yi yeniden çalıştırmak config'i yeniden yükler. `tile.exe --quit` çalışan kopyayı düzgünce kapatır.
-
-### Veriler
-
-| Yol | İçerik |
-|---|---|
-| `%USERPROFILE%\.config\aea\.tile\config.json` | Ayarlar |
-| `%USERPROFILE%\.config\aea\.tile\tile.log` | Log, 1 MB'da döndürülür |
-| `%LOCALAPPDATA%\tile\tile.exe` | Program |
-
-Duraklatmak ya da çıkmak, tüm kenarlık rengi, köşe ve saydamlık değişikliklerini geri alır.
-
-### Bilinen sınırlar
-
-- Bu ilk sürüm. Şimdiye kadar yalnızca tek monitörde denendi. Birden fazla monitör, farklı DPI'lar ve yönetici olarak çalışan pencereler kodda ele alınıyor ama gerçek donanımda henüz denenmedi. Bir sorun çıkarsa lütfen issue açın.
-- Tile çalışırken Windows Snap kısayollarını devralır (bkz. [Varsayılan kısayollar](#varsayılan-kısayollar)). Geri almak için Tile'ı duraklatın ya da kapatın.
-- Windows 10'da kenarlık rengi ve köşe ayarı yoktur.
-- Pencereler fareyle bölgelere bırakılamaz; bölgeler klavyeyle kullanılır.
-- `tile.exe` kod imzalı değildir; ilk çalıştırmada SmartScreen ya da antivirüs uyarı verebilir.
-- Kısayolları yakalamak için Tile düşük seviyeli bir klavye kancası kullanır. Tuşlar yalnızca kısayollarınızla karşılaştırılır: hiçbir zaman loglanmaz, saklanmaz ya da gönderilmez; Tile hiçbir ağ bağlantısı kurmaz.
-- Yönetici olarak çalışan pencereler, Tile de yönetici olarak çalışmıyorsa taşınamaz; Tile onları yüzer bırakır.
-- Kenarlık kalınlığı değiştirilemez (kenarlığı Windows çizer). Kendi çerçevesini çizen bazı uygulamalarda kenarlık rengi görünmez.
-- Çalışma alanı yok: bu, başka bir aea aracı olan Spaces'ın işi. Windows sanal masaüstü değişince pencereler düzene yeniden girer, sıraları değişebilir.
-- Pencere animasyonu yok: başka programların pencerelerini adım adım taşımak titrer.
-- Tile zorla kapatılırsa (Görev Yöneticisi) kenarlık ve saydamlık değişiklikleri, Tile yeniden açılıp kapatılana kadar kalır.
-
-### Kaldırma
-
-```powershell
-irm https://raw.githubusercontent.com/akiciemir/tile/main/uninstall.ps1 | iex
-```
-
-Programı, otomatik başlatma kaydını, kısayolu ve `%USERPROFILE%\.config\aea\.tile` klasörünü siler. Config'inizi korumak için `.\uninstall.ps1 -KeepData` çalıştırın.
-
-### Derleme ve test
-
-```powershell
-cargo build --release
-cargo test
-```
-
-### Lisans
-
-GPL-3.0-only. Ayrıntılar [LICENSE.md](LICENSE.md) dosyasında.
+[contributors-shield]: https://img.shields.io/github/contributors/akiciemir/tile.svg?style=for-the-badge
+[contributors-url]: https://github.com/akiciemir/tile/graphs/contributors
+[forks-shield]: https://img.shields.io/github/forks/akiciemir/tile.svg?style=for-the-badge
+[forks-url]: https://github.com/akiciemir/tile/network/members
+[stars-shield]: https://img.shields.io/github/stars/akiciemir/tile.svg?style=for-the-badge
+[stars-url]: https://github.com/akiciemir/tile/stargazers
+[issues-shield]: https://img.shields.io/github/issues/akiciemir/tile.svg?style=for-the-badge
+[issues-url]: https://github.com/akiciemir/tile/issues
+[license-shield]: https://img.shields.io/github/license/akiciemir/tile.svg?style=for-the-badge
+[license-url]: https://github.com/akiciemir/tile/blob/main/LICENSE.md
+[Rust-badge]: https://img.shields.io/badge/Rust-000000?style=for-the-badge&logo=rust&logoColor=white
+[Rust-url]: https://www.rust-lang.org/
+[Win32-badge]: https://img.shields.io/badge/Win32_API-0078D4?style=for-the-badge&logo=windows11&logoColor=white
+[Win32-url]: https://github.com/microsoft/windows-rs
